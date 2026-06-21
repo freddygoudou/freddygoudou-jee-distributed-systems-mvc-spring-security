@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}">
+<head><title>Accès refusé</title></head>
+<body>
+<div layout:fragment="content">
+    <div class="error-page">
+        <span class="icon icon-shield icon-xl" aria-hidden="true"></span>
+        <h3 class="fw-bold">Accès non autorisé</h3>
+        <p class="text-muted">Vous n'avez pas les droits nécessaires pour accéder à cette page.</p>
+        <a th:href="@{/user/index}" class="btn btn-primary mt-2">
+            <span class="icon icon-home" aria-hidden="true"></span>Retour à l'accueil
+        </a>
+    </div>
+</div>
+</body>
+</html>

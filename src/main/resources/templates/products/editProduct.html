@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/template}">
+
+<head><title>Modifier le produit</title></head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="form-center">
+
+        <div class="page-header-left mb-4">
+            <a th:href="@{/user/index(page=${page}, keyword=${keyword})}"
+               class="btn btn-sm btn-outline-secondary" title="Retour">
+                <span class="icon icon-arrow-left" aria-hidden="true"></span>
+            </a>
+            <div>
+                <h4 class="mb-0 fw-bold">Modifier le produit</h4>
+                <small class="text-muted" th:text="'ID : ' + ${product.id}"></small>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="post" th:action="@{/admin/updateProduct}"
+                      th:object="${product}">
+
+                    <input type="hidden" th:field="*{id}"/>
+                    <input type="hidden" name="page" th:value="${page}"/>
+                    <input type="hidden" name="keyword" th:value="${keyword}"/>
+
+                    <!-- Nom -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="name">Nom du produit</label>
+                        <input type="text" id="name" th:field="*{name}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+
+                    <!-- Prix -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="price">Prix (MAD)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">MAD</span>
+                            <input type="number" id="price" step="0.01" th:field="*{price}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'"/>
+                        </div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                    </div>
+
+                    <!-- Quantité -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold" for="quantity">Quantité en stock</label>
+                        <input type="number" id="quantity" th:field="*{quantity}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('quantity')} ? 'is-invalid'"/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <span class="icon icon-update" aria-hidden="true"></span>Mettre à jour
+                        </button>
+                        <a th:href="@{/user/index(page=${page}, keyword=${keyword})}"
+                           class="btn btn-outline-secondary">
+                            Annuler
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

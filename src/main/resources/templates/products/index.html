@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{layout/template}">
+
+<head><title>Liste des produits</title></head>
+
+<body>
+<div layout:fragment="content">
+
+    <!-- ── En-tête ──────────────────────────────────────────────────── -->
+    <div class="page-header">
+        <div>
+            <h4 class="mb-0 fw-bold">Catalogue des produits</h4>
+            <small class="text-muted">Gérez votre inventaire</small>
+        </div>
+        <a th:href="@{/admin/newProduct}" class="btn btn-primary btn-sm"
+           sec:authorize="hasRole('ADMIN')">
+            <span class="icon icon-plus" aria-hidden="true"></span>Nouveau produit
+        </a>
+    </div>
+
+    <!-- ── Barre de recherche ────────────────────────────────────────── -->
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <form method="get" th:action="@{/user/index}" class="search-form">
+                <div class="search-field">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <span class="icon icon-search" aria-hidden="true"></span>
+                        </span>
+                        <input type="text" name="keyword" th:value="${keyword}"
+                               class="form-control"
+                               placeholder="Rechercher un produit…"/>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" type="submit">Rechercher</button>
+                    <a th:href="@{/user/index}" class="btn btn-outline-secondary ms-1"
+                       title="Effacer la recherche">
+                        <span class="icon icon-close" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── Tableau ───────────────────────────────────────────────────── -->
+    <div class="card">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Prix (MAD)</th>
+                        <th>Quantité</th>
+                        <th sec:authorize="hasRole('ADMIN')" class="actions-cell">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${products}">
+                        <td class="text-muted" th:text="${p.id}"></td>
+                        <td>
+                            <span class="fw-semibold" th:text="${p.name}"></span>
+                        </td>
+                        <td>
+                            <span class="badge badge-price px-2 py-1"
+                                  th:text="${#numbers.formatDecimal(p.price, 1, 2)} + ' MAD'">
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-qty px-2 py-1"
+                                  th:text="${p.quantity} + ' unités'">
+                            </span>
+                        </td>
+                        <td class="actions-cell" sec:authorize="hasRole('ADMIN')">
+                            <a class="btn btn-outline-primary btn-action me-1"
+                               th:href="@{/admin/editProduct(id=${p.id}, page=${currentPage}, keyword=${keyword})}"
+                               title="Modifier">
+                                <span class="icon icon-edit" aria-hidden="true"></span>
+                            </a>
+                            <a class="btn btn-outline-danger btn-action"
+                               th:href="@{/admin/delete(id=${p.id}, page=${currentPage}, keyword=${keyword})}"
+                               title="Supprimer"
+                               onclick="return confirm('Supprimer ce produit ?')">
+                                <span class="icon icon-trash" aria-hidden="true"></span>
+                            </a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="5" class="empty-state">
+                            <span class="icon icon-inbox" aria-hidden="true"></span>
+                            Aucun produit trouvé.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Pagination ─────────────────────────────────────────────────── -->
+    <nav class="mt-4" th:if="${pages.length > 1}">
+        <ul class="pagination">
+            <li class="page-item" th:each="p, i : ${pages}"
+                th:classappend="${i.index == currentPage} ? 'active'">
+                <a class="page-link"
+                   th:href="@{/user/index(page=${i.index}, keyword=${keyword})}"
+                   th:text="${i.index + 1}"></a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+</body>
+</html>
